@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email confirmed · Superior 365</title>
+<meta name="description" content="Your email address is confirmed. Open the Superior 365 app and sign in.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="mark" href="./">Superior <span>365</span></a>
+  <nav aria-label="Pages"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="membership.html">Membership</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="eyebrow">Superior Roofing Specialists &middot; Oklahoma City</p>
+<h1 id="headline">Your email is confirmed</h1>
+<p class="lede" id="lede">That is the last step. Open the Superior 365 app and sign in with the same email address and password you just chose.</p>
+<hr>
+<h2>What happens next</h2>
+<p>Your membership and your roof record are already waiting in the app. If Superior Roofing has inspected your roof, your photo report and Roof Health Score are there, and storm alerts for your address start straight away.</p>
+<h2>If anything looks wrong</h2>
+<p>Call or text the office on <a href="tel:4056336566">(405) 633 6566</a>, or write to <a href="mailto:support@srsokc.com">support@srsokc.com</a> and somebody will sort it out.</p>
+</div></main>
+<footer><div class="wrap">
+  <span>&copy; 2026 Superior Roofing Specialists LLC &middot; Oklahoma City</span>
+  <span><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="support.html">Support</a> &middot; <a href="membership.html">Membership</a></span>
+</div></footer>
+<script>
+/* Supabase returns failures in the hash. Say so plainly rather than telling
+   somebody they are confirmed when they are not. */
+(function () {
+  var h = window.location.hash || '';
+  if (h.indexOf('error') === -1) return;
+  var m = /error_description=([^&]*)/.exec(h);
+  var detail = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : 'That link is no longer valid.';
+  document.getElementById('headline').textContent = 'That link has already been used, or it expired';
+  document.getElementById('lede').textContent =
+    'A confirmation link works once and lasts 24 hours. If you have already confirmed, you are done: ' +
+    'open the Superior 365 app and sign in. If you have not, ask for a new confirmation email in the app, ' +
+    'or call the office on (405) 633 6566 and we will send one. (' + detail + ')';
+})();
+</script>
+</body>
+</html>

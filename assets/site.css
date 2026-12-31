@@ -1,0 +1,415 @@
+/* Superior Roofing Specialists.
+ *
+ * Re-skinned 29 December 2026 back to the visual language of the Contractor
+ * Web Zone site, which the November rebuild carried the content of but not the
+ * design. Mark's words were "this doesn't look like the old site", and he was
+ * right: it had gone from red to navy, lost the video hero, lost the estimate
+ * form off the homepage, and moved the logo from centred to a small mark on
+ * the left. Everything below is measured off the 9 October 2026 archive, not
+ * invented: red #c92637 and the charcoal bands are sampled from the capture,
+ * Poppins and Roboto Slab are the fonts the old pages loaded.
+ */
+:root{
+  --red:#c92637; --red-dark:#a81d2c; --red-tint:#fdeef0;
+  /* kept as aliases so every rule written against the old names re-skins too */
+  --srs:#c92637; --srs-dark:#a81d2c; --srs-light:#fdeef0;
+  --ink:#1f2225; --muted:#5d666e; --line:#e3e7eb; --soft:#f4f6f9;
+  --slate:#373e44; --coal:#1a1a1a; --headbg:#f0f2f8; --accent:#c92637;
+  --serif:'Roboto Slab',Georgia,'Times New Roman',serif;
+  --wrap:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:Poppins,Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  color:var(--ink); background:#fff; font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; height:auto; display:block}
+a{color:var(--red)}
+.wrap{max-width:var(--wrap); margin:0 auto; padding:0 22px}
+.center{text-align:center}
+.center .rule{margin-left:auto; margin-right:auto}
+
+h1,h2,h3,h4{font-family:var(--serif); font-weight:700; letter-spacing:-.005em; line-height:1.18}
+
+/* the short red underline that sat beneath every heading on the old site */
+hr.rule{width:64px; height:0; border:0; border-top:3px solid var(--red); margin:14px 0 20px}
+
+/* ---------- top contact bar ---------- */
+.topbar{background:var(--red); color:#fff; font-size:14px}
+.topbar .wrap{display:flex; flex-wrap:wrap; gap:6px 54px; align-items:center; justify-content:center; padding:11px 22px}
+.topbar a{color:#fff; text-decoration:none; font-weight:500; display:inline-flex; align-items:center; gap:11px}
+.topbar a:hover{text-decoration:underline}
+.ti{
+  width:26px; height:26px; flex:0 0 26px; border:1.5px solid rgba(255,255,255,.75); border-radius:50%;
+  background-repeat:no-repeat; background-position:center; background-size:13px 13px;
+}
+.ti-phone{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E")}
+.ti-mail{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m2 7 10 7 10-7'/%3E%3C/svg%3E")}
+.ti-quote{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E")}
+
+/* ---------- header: logo centred over the nav, as it was ---------- */
+header.site{background:var(--headbg); border-bottom:1px solid #dfe3eb}
+header.site .wrap{display:flex; flex-direction:column; align-items:center; gap:4px; padding:16px 22px 0}
+header.site .brand{display:block; line-height:0}
+header.site img.logo{height:62px; width:auto}
+nav.main{width:100%}
+nav.main ul{display:flex; justify-content:center; gap:4px; list-style:none; margin:0; padding:0; flex-wrap:wrap}
+nav.main a{
+  display:block; padding:16px 15px; text-decoration:none; color:#2b3036;
+  font-size:14px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap;
+  border-bottom:3px solid transparent;
+}
+nav.main a:hover{color:var(--red)}
+nav.main a[aria-current="page"]{color:var(--red); border-bottom-color:var(--red)}
+@media (min-width:861px) and (max-width:1120px){ nav.main a{padding:15px 10px; font-size:13px} }
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-block; background:var(--red); color:#fff !important; text-decoration:none;
+  font-weight:700; font-size:13px; letter-spacing:.09em; text-transform:uppercase;
+  padding:15px 26px; border-radius:3px;
+}
+.btn:hover{background:var(--red-dark)}
+.btn.ghost{background:transparent; color:var(--red) !important; border:2px solid var(--red); padding:13px 24px}
+.btn.ghost:hover{background:var(--red); color:#fff !important}
+.center .btn{margin-bottom:8px}
+
+/* ---------- hero: the video, full bleed, nothing over it ----------
+ * The footage is 1920x700 and carries its own captions, so the band keeps that
+ * aspect and no HTML text is laid on top. */
+.hero{background:#14171a; line-height:0; padding:0}
+.hero video{width:100%; height:clamp(300px,36.5vw,560px); object-fit:cover; display:block}
+
+/* The interior page banner. The old site opened every page below the nav
+   with a dark roof photo under a heavy overlay, white centred text and a
+   7px red rule, measured from .roof-banner and .contact-banner in the
+   October archive. The rebuild had replaced it with a pale grey strip,
+   which is most of why the site stopped feeling like the old one. The two
+   original photos were CSS backgrounds, so the capture missed them and the
+   old host is gone; these are frames of SRS's own hero footage instead. */
+.pagehead{
+  text-align:center; color:#fff; padding:4% 0; border-bottom:7px solid var(--red);
+  background-color:#141414;
+  background-image:linear-gradient(20deg,rgba(0,0,0,.84) 0%,rgba(31,31,31,.84) 100%),url(/assets/media/srs/banner-roof.webp);
+  background-size:cover; background-position:center; background-repeat:no-repeat;
+}
+.pagehead.alt{
+  background-image:linear-gradient(20deg,rgba(20,20,20,.86) 0%,rgba(20,20,20,.86) 100%),url(/assets/media/srs/banner-roof-2.webp);
+}
+.pagehead h1{font-size:clamp(28px,3.8vw,42px); margin:0 0 10px; color:#fff}
+.pagehead p{margin:0 auto; color:rgba(255,255,255,.85); max-width:70ch; font-size:17px}
+@media (max-width:700px){ .pagehead{padding:34px 0 30px} }
+
+/* ---------- sections ---------- */
+section{padding:64px 0}
+section.tint{background:var(--soft)}
+h2{font-size:clamp(26px,3.2vw,38px); margin:0 0 4px}
+h3{font-family:var(--serif); font-size:19px; margin:0 0 8px; font-weight:700}
+.lede{font-size:17px; color:#3c4349; max-width:76ch}
+section p{color:#3c4349}
+section > .wrap > p{max-width:76ch}
+section.band > .wrap > p,section.slate > .wrap > p{max-width:76ch}
+
+.grid{display:grid; gap:22px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:#fff; border:1px solid var(--line); border-radius:4px; padding:24px}
+.card.tinted{background:var(--soft)}
+.card h3{color:var(--ink)}
+.card p:last-child{margin-bottom:0}
+
+/* red circled ticks */
+ul.ticks{list-style:none; margin:0; padding:0}
+ul.ticks li{position:relative; padding:9px 0 9px 38px; font-weight:600}
+ul.ticks li::before{
+  content:""; position:absolute; left:0; top:10px; width:24px; height:24px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c92637' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Cpath d='m7.8 12.4 2.8 2.8 5.6-5.8'/%3E%3C/svg%3E") no-repeat center/24px 24px;
+  border:0; transform:none;
+}
+
+/* ---------- homepage intro row: copy panel beside the estimate card ---------- */
+.introrow{padding:56px 0 64px}
+.introgrid{display:grid; gap:36px; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); align-items:stretch}
+.panel{background:#fff; border:1px solid #ebeef2; box-shadow:0 10px 34px rgba(16,24,32,.07); padding:40px 40px 42px}
+.panel h1{font-size:clamp(30px,3.6vw,42px); margin:0}
+.panel p{margin:0 0 10px}
+.formcard{background:#101010; border-top:6px solid var(--red); padding:28px 26px 30px; box-shadow:0 10px 34px rgba(16,24,32,.18)}
+.formcard-title{
+  color:#fff; text-align:center; font-size:23px; letter-spacing:.07em; text-transform:uppercase;
+  margin:4px 0 20px;
+}
+@media (max-width:980px){ .introgrid{grid-template-columns:1fr} .panel{padding:30px 26px 32px} }
+
+/* ---------- services and values rows ---------- */
+.svcgrid{display:grid; gap:46px; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); align-items:center}
+.svclist{list-style:none; margin:0; padding:0}
+.svclist li{
+  display:flex; align-items:center; gap:20px; padding:16px 0;
+  font-family:var(--serif); font-size:clamp(20px,2.2vw,26px); font-weight:500; color:var(--ink);
+}
+.svc-icon{
+  width:42px; height:32px; flex:0 0 42px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 26' fill='%23c92637'%3E%3Cpath d='M8 0h28l-6 7H2z'/%3E%3Cpath d='M8 9.5h28l-6 7H2z' opacity='.8'/%3E%3Cpath d='M8 19h28l-6 7H2z' opacity='.62'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+.values{display:grid; gap:30px; justify-items:center; text-align:center}
+.values figure{margin:0; min-width:0}
+.values figcaption{margin-top:12px; font-size:17px; font-weight:600; color:var(--ink)}
+.val-icon{
+  display:block; width:76px; height:76px; margin:0 auto; border:3px solid var(--red); border-radius:50%;
+  background-repeat:no-repeat; background-position:center; background-size:34px 34px;
+}
+.val-quality{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c92637' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.5' r='6'/%3E%3Cpath d='m8.2 13.6-1.7 8L12 18.8l5.5 2.8-1.7-8'/%3E%3C/svg%3E")}
+.val-excellence{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c92637' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z'/%3E%3C/svg%3E")}
+.val-integrity{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c92637' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5 4 5.6v5.8c0 5 3.4 9.3 8 10.4 4.6-1.1 8-5.4 8-10.4V5.6z'/%3E%3Cpath d='m8.6 11.8 2.5 2.5 4.3-4.6'/%3E%3C/svg%3E")}
+/* auto-fit, not a fixed three: between about 620 and 980 the services row
+   is already two columns, so three value icons do not fit and the longest
+   caption pushed the page sideways */
+@media (min-width:620px){ .values{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))} }
+@media (min-width:980px){ .values{grid-template-columns:1fr; gap:34px} }
+
+/* ---------- dark bands ---------- */
+section.band{background:#2e2e2e; color:#fff}
+section.slate{background:var(--slate); color:#fff}
+section.band h2,section.slate h2{color:#fff; font-size:clamp(28px,3.6vw,42px)}
+section.band p,section.slate p{color:#e4e7ea; max-width:76ch; margin-left:auto; margin-right:auto}
+section.band .band-badge{max-width:150px; margin:0 auto 24px}
+section.slate .slate-sub{font-size:clamp(20px,2.4vw,28px); font-weight:500; color:#fff; margin:6px 0 0}
+section.band .btn.ghost,section.slate .btn.ghost{color:#fff !important; border-color:rgba(255,255,255,.7)}
+section.band .btn.ghost:hover,section.slate .btn.ghost:hover{background:#fff; color:var(--ink) !important; border-color:#fff}
+
+/* ---------- plans ---------- */
+.plans{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); align-items:start}
+.plan{border:1px solid var(--line); border-radius:5px; padding:28px 24px; background:#fff; position:relative}
+.plan.featured{border:2px solid var(--red); box-shadow:0 8px 28px rgba(201,38,55,.13)}
+.plan .tag{
+  position:absolute; top:-13px; left:24px; background:var(--red); color:#fff;
+  font-size:11.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:5px 11px; border-radius:20px;
+}
+.plan .name{font-size:13px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
+.plan .price{font-family:var(--serif); font-size:42px; font-weight:700; line-height:1; margin:0}
+.plan .price span{font-family:Poppins,sans-serif; font-size:15px; font-weight:600; color:var(--muted); letter-spacing:0}
+.plan .year{font-size:14px; color:var(--muted); margin:6px 0 18px}
+.plan ul{list-style:none; margin:0 0 22px; padding:0; font-size:15px}
+.plan ul li{padding:8px 0 8px 24px; position:relative; border-top:1px solid var(--line)}
+.plan ul li:first-child{border-top:0}
+.plan ul li::before{content:""; position:absolute; left:2px; top:16px; width:13px; height:7px; border-left:2.5px solid var(--red); border-bottom:2.5px solid var(--red); transform:rotate(-45deg)}
+
+/* ---------- footer ---------- */
+footer.site{background:var(--coal); color:#b9bec4; padding:52px 0 0; font-size:15px; border-top:4px solid var(--red)}
+footer.site .cols{display:grid; gap:34px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer.site h4{font-family:var(--serif); color:#fff; font-size:22px; letter-spacing:0; text-transform:none; margin:0 0 16px; font-weight:700}
+footer.site a{color:#dfe3e7; text-decoration:none}
+footer.site a:hover{color:#fff; text-decoration:underline}
+footer.site ul{list-style:none; margin:0; padding:0}
+footer.site ul li{padding:5px 0}
+footer.site img.logo{height:62px; width:auto; margin-bottom:18px}
+footer.site .legal{background:var(--red); color:#fff; margin-top:44px; padding:14px 0; font-size:13.5px}
+footer.site .legal .wrap{display:flex; gap:8px 30px; flex-wrap:wrap; justify-content:center}
+footer.site .legal a{color:#fff}
+
+
+/* ---------- estimate form (shared: homepage card and /request-estimate) ---------- */
+.srs-form{max-width:620px; margin:0 auto; color:var(--ink)}
+.pagehead + section .srs-form{border:1px solid var(--line); border-radius:6px; padding:28px 26px 30px; background:#fff}
+.srs-form h2{font-size:26px; margin:0 0 6px}
+.srs-form .lede{color:var(--muted); font-size:15px; margin:0 0 22px; line-height:1.6}
+.srs-form .row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px}
+.srs-form .row > .f{flex:1 1 180px; min-width:0}
+.srs-form .f label{display:block; font-size:13px; font-weight:600; margin-bottom:6px}
+.srs-form .f .req{color:var(--red)}
+.srs-form .f input,.srs-form .f select,.srs-form .f textarea{
+  width:100%; font:inherit; font-size:15px; color:var(--ink); padding:12px 13px;
+  border:1px solid var(--line); border-radius:4px; background:#fff; -webkit-appearance:none;
+}
+.srs-form .f textarea{min-height:92px; resize:vertical}
+.srs-form .f input:focus,.srs-form .f select:focus,.srs-form .f textarea:focus{
+  outline:none; border-color:var(--red); box-shadow:0 0 0 3px rgba(201,38,55,.16);
+}
+.srs-form .f .err{color:var(--red); font-size:12.5px; margin-top:5px; display:none}
+.srs-form .f.bad input,.srs-form .f.bad select{border-color:var(--red)}
+.srs-form .f.bad .err{display:block}
+.srs-form .consent{
+  display:flex; gap:11px; align-items:flex-start; background:var(--soft);
+  border:1px solid var(--line); border-radius:4px; padding:13px 15px; margin:4px 0 18px;
+}
+.srs-form .consent input{margin:2px 0 0; width:17px; height:17px; flex:0 0 auto; accent-color:var(--red)}
+.srs-form .consent span{font-size:12.5px; line-height:1.55; color:var(--muted)}
+.srs-form button{
+  width:100%; font:inherit; font-size:13px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+  color:#fff; background:var(--red); border:0; border-radius:3px; padding:16px; cursor:pointer;
+}
+.srs-form button:hover{background:var(--red-dark)}
+.srs-form button[disabled]{opacity:.6; cursor:default}
+.srs-form .note{font-size:12.5px; color:var(--muted); text-align:center; margin:13px 0 0; line-height:1.5}
+.srs-form .result{display:none; padding:18px; border-radius:4px; font-size:15px; line-height:1.6; margin-bottom:16px}
+.srs-form .result.ok{display:block; background:#eaf6f0; border:1px solid #bfe3d2; color:#18794e}
+.srs-form .result.no{display:block; background:#fdeef0; border:1px solid #f3c8ce; color:var(--red)}
+.srs-form .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+
+/* the same form, dark, in the homepage card */
+.formcard .srs-form{max-width:none; color:#fff}
+/* the form carries its own heading; in the dark card it becomes the card title */
+.formcard .srs-form h2{
+  color:#fff; text-align:center; font-size:23px; letter-spacing:.07em; text-transform:uppercase;
+  margin:4px 0 20px;
+}
+.formcard .srs-form .lede{display:none}
+.formcard .srs-form .f label{color:#e8eaec}
+.formcard .srs-form .f input,.formcard .srs-form .f select,.formcard .srs-form .f textarea{
+  border-color:#3a3a3a; background:#fff;
+}
+.formcard .srs-form .consent{background:#1c1c1c; border-color:#333}
+.formcard .srs-form .consent span{color:#b6bbc0}
+.formcard .srs-form button{background:transparent; border:2px solid #fff; padding:14px}
+.formcard .srs-form button:hover{background:#fff; color:#101010}
+.formcard .srs-form .note{color:#9aa0a6}
+
+@media (max-width:860px){
+  header.site .wrap{padding:14px 18px 0}
+  header.site img.logo{height:52px}
+  nav.main ul{gap:0}
+  nav.main a{padding:11px 10px; font-size:12.5px; letter-spacing:.04em}
+  .topbar .wrap{gap:6px 22px; font-size:13px; padding:9px 18px}
+  .topbar .ti{width:22px; height:22px; flex-basis:22px; background-size:11px 11px}
+  section{padding:42px 0}
+  .introrow{padding:36px 0 42px}
+  .svcgrid{gap:30px}
+  .hero-text{padding-bottom:30px}
+  .wrap{padding:0 18px}
+  footer.site .legal .wrap{justify-content:flex-start}
+}
+
+/* ---------- media, restored 2026-12-28 ---------- */
+figure.media{margin:26px 0 0; border:1px solid var(--line); border-radius:11px; overflow:hidden; background:var(--soft)}
+figure.media img{width:100%; display:block; max-height:520px; object-fit:cover}
+figure.media figcaption{padding:11px 16px; font-size:13.5px; color:var(--muted); border-top:1px solid var(--line); background:#fff}
+.split{display:grid; gap:30px; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); align-items:center}
+.split img{border-radius:11px; width:100%}
+.gallery{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); margin-top:26px}
+.gallery figure{margin:0; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:#fff}
+.gallery img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block}
+.gallery figcaption{padding:9px 13px; font-size:13px; font-weight:600; color:var(--muted)}
+.prods{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(176px,1fr)); margin-top:26px}
+.prod{border:1px solid var(--line); border-radius:11px; background:#fff; overflow:hidden; text-align:center}
+.prod .shot{background:var(--soft); padding:14px; display:flex; align-items:center; justify-content:center; min-height:150px}
+.prod .shot img{max-height:132px; width:auto; object-fit:contain}
+.prod p{margin:0; padding:11px 12px 14px; font-size:13.5px; font-weight:600; line-height:1.4; border-top:1px solid var(--line)}
+.badges{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); margin-top:26px; align-items:center}
+.badges figure{margin:0; text-align:center}
+.badges img{max-height:104px; width:auto; margin:0 auto; object-fit:contain}
+.badges figcaption{font-size:12.5px; color:var(--muted); margin-top:9px; font-weight:600; line-height:1.35}
+.step{display:grid; gap:28px; grid-template-columns:230px 1fr 230px; align-items:center; padding:30px 0; border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step .pic{background:var(--soft); border:1px solid var(--line); border-radius:11px; padding:18px; display:flex; align-items:center; justify-content:center; min-height:170px}
+.step .pic img{max-width:100%; max-height:140px; width:auto; object-fit:contain}
+.step .shot{border:1px solid var(--line); border-radius:11px; overflow:hidden}
+.step .shot img{width:100%; aspect-ratio:1/1; object-fit:cover; display:block}
+@media (max-width:900px){ .step{grid-template-columns:200px 1fr; } .step .shot{grid-column:1 / -1; max-width:360px} }
+@media (max-width:620px){ .step{grid-template-columns:1fr} .step .shot{max-width:none} }
+.icons{display:grid; gap:22px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin-top:28px; text-align:center}
+.icons figure{margin:0}
+.icons img{height:62px; width:auto; margin:0 auto 12px; object-fit:contain}
+.icons figcaption{font-size:14px; font-weight:700; color:var(--srs)}
+ul.docs{list-style:none; margin:24px 0 0; padding:0}
+ul.docs li{border:1px solid var(--line); border-radius:9px; padding:14px 17px; margin-bottom:11px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; background:#fff}
+ul.docs a{font-weight:700; text-decoration:none}
+ul.docs .size{font-size:13px; color:var(--muted); margin-left:auto}
+
+/* red contact icons beside the footer phone and email, as the old site had */
+footer.site .cols a .fi{
+  display:inline-block; width:18px; height:18px; margin-right:12px; vertical-align:-3px;
+  background-repeat:no-repeat; background-position:center; background-size:contain;
+}
+footer.site .cols li a{display:inline-flex; align-items:center}
+.fi-phone{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c92637' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E")}
+.fi-mail{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c92637' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m2 7 10 7 10-7'/%3E%3C/svg%3E")}
+
+/* the memberships join form carries its own styles; pull its edges and its
+   button into line with the rest of the re-skin rather than duplicating them */
+.join-form{border-radius:6px !important; border-color:var(--line) !important}
+.join-form input,.join-form select,.join-form textarea{border-radius:4px !important; border-color:var(--line) !important}
+.join-form .send{
+  border-radius:3px !important; font-size:13px !important; font-weight:700 !important;
+  letter-spacing:.09em; text-transform:uppercase; padding:16px 28px !important;
+}
+.join-form .send:hover{background:var(--red-dark) !important}
+.join-form h2{font-family:var(--serif)}
+
+/* label and value rows, used by the warranty tiers */
+ul.specs{list-style:none; margin:24px 0 0; padding:0; border-top:1px solid var(--line)}
+ul.specs li{display:grid; grid-template-columns:minmax(200px,300px) 1fr; gap:14px 28px;
+  padding:14px 2px; border-bottom:1px solid var(--line)}
+ul.specs .k{font-weight:700}
+ul.specs .v span{display:block; color:#3c4349}
+ul.specs .v span + span{margin-top:5px}
+@media (max-width:620px){ ul.specs li{grid-template-columns:1fr; gap:4px} }
+
+/* the carrier claim links. Names, not logos: the carriers' marks are theirs. */
+ul.carriers{list-style:none; margin:30px 0 0; padding:0;
+  display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+ul.carriers li{margin:0}
+ul.carriers a{display:block; padding:13px 16px; border:1px solid var(--line); border-radius:4px;
+  background:#fff; text-decoration:none; font-weight:600; color:var(--ink)}
+ul.carriers a:hover{border-color:var(--red); color:var(--red)}
+
+/* the office map, back in the footer where the old site had it */
+.footer-map{margin-top:16px; border-radius:4px; overflow:hidden; line-height:0;
+  border:1px solid rgba(255,255,255,.16); max-width:320px}
+.footer-map iframe{width:100%; height:170px; border:0; display:block; filter:grayscale(.25)}
+@media (max-width:760px){ .footer-map{max-width:none} }
+.dirlink{font-size:14.5px; font-weight:600}
+.dirlink::after{content:" \2192"}
+ul.carriers .via{display:block; font-weight:400; font-size:12.5px; color:var(--muted); margin-top:2px}
+
+/* the CTA the old site carried inside the page banner */
+.pagehead .headcta{margin:22px 0 0}
+/* a lead photo runs the full column, the way the old pages opened */
+figure.media.lead{margin:0}
+figure.media.lead img{max-height:420px; width:100%; object-fit:cover; border-radius:4px}
+figure.media.lead:has(figcaption) img{border-radius:4px 4px 0 0}
+
+/* ---------------------------------------------------------------------------
+   Mobile menu. Restored 30 December 2026. The old site collapsed the nav into
+   a button below 767px (menu-toggle / navbar-toggle in its stylesheet); the
+   November rebuild dropped it, so on a 375px phone the nine nav links wrapped
+   onto four rows and ate the whole first screen before any content showed.
+   --------------------------------------------------------------------------- */
+.navtoggle{display:none}
+
+@media (max-width:767px){
+  header.site .wrap{flex-direction:row; flex-wrap:wrap; justify-content:space-between;
+    align-items:center; padding:12px 18px; gap:10px}
+  header.site .brand{flex:0 1 auto}
+  header.site img.logo{height:46px}
+
+  .navtoggle{
+    display:inline-flex; align-items:center; gap:9px;
+    background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:4px;
+    font:600 13px/1 'Poppins',system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase;
+    padding:11px 14px; cursor:pointer;
+  }
+  .navtoggle .bars{
+    width:17px; height:11px; position:relative; display:inline-block;
+    border-top:2px solid var(--red); border-bottom:2px solid var(--red);
+  }
+  .navtoggle .bars::after{
+    content:""; position:absolute; left:0; top:4px; width:100%; height:2px; background:var(--red);
+  }
+  .navtoggle[aria-expanded="true"]{background:var(--red); color:#fff; border-color:var(--red)}
+  /* only recolour the rules, never fill the box: a background here turns the
+     three bars into a solid white block */
+  .navtoggle[aria-expanded="true"] .bars{border-color:#fff}
+  .navtoggle[aria-expanded="true"] .bars::after{background:#fff}
+
+  nav.main{display:none; width:100%; order:3}
+  body.nav-open nav.main{display:block}
+  nav.main ul{flex-direction:column; gap:0; border-top:1px solid var(--line)}
+  nav.main li{width:100%}
+  nav.main a{
+    display:block; width:100%; text-align:left; padding:14px 2px; font-size:13.5px;
+    border-bottom:1px solid var(--line); border-top:0;
+  }
+  nav.main a[aria-current="page"]{border-bottom-color:var(--line); color:var(--red)}
+}

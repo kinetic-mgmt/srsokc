@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://srsokc.com/sitemap.xml
